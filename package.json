@@ -1,0 +1,52 @@
+{
+  "name": "zaneko-sacco-lending-workflow",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "build": "npm run clean && vite build && esbuild scripts/local-server.js --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/local-server.cjs",
+    "start": "node dist/local-server.cjs",
+    "seed:demo": "node scripts/seed-sandbox-demo.js",
+    "provision:role": "node scripts/provision-role.js",
+    "test": "tsx --test src/domain/underwriting.test.js src/domain/workflowSummary.test.js src/domain/ussd.test.js src/domain/demoSession.test.js src/server/workflowRoutes.test.js src/server/app.test.js src/server/demoSeed.test.js src/server/demoSessionRoute.test.js src/server/firebaseConfiguration.test.js src/server/legacyServiceRoutes.test.js",
+    "lint": "tsc --noEmit",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.1.14",
+    "@vitejs/plugin-react": "^5.0.4",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "firebase": "^12.14.0",
+    "firebase-admin": "^14.5.1",
+    "lucide-react": "^1.87.0",
+    "motion": "^15.0.1",
+    "nodemailer": "^10.6.3",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.1.14",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.3"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7",
+    "qs": "^6.16.2",
+    "jwks-rsa": {
+      "jose": "4.15.9"
+    }
+  },
+  "description": "Role-based SACCO loan workflow: members apply, credit officers assess with a deterministic engine, a loan committee decides (maker-checker), with an audit trail.",
+  "engines": {
+    "node": "22.x"
+  }
+}
