@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;650;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --em: #10b981;
+  --em-d: #059669;
+  --em-g: #00e676;
+  --cyan: #00d4ff;
+  --purple: #7c3aed;
+  --orange: #f59e0b;
+  --dark: #020810;
+  --dark2: #040d18;
+  --dark3: #050f1e;
+  --panel: rgba(8, 20, 40, 0.85);
+  --panel2: rgba(10, 24, 46, 0.9);
+  --border: rgba(16, 185, 129, 0.14);
+  --borderc: rgba(0, 212, 255, 0.12);
+  --text: #d8eeff;
+  --muted: #4a6a88;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--dark);
+}
+
+body {
+  color: var(--text);
+  font-family: var(--font-sans);
+  background-color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════════
+   GLOBAL TECH CANVAS BACKGROUNDS
+══════════════════════════════════ */
+
+/* Circuit trace SVG background */
+.circuit-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cg fill='none' stroke='%2310b981' stroke-opacity='.055' stroke-width='1'%3E%3Cpath d='M0 50h60v30h80v-30h60M0 150h40v-50h120v50h40M100 0v40h-40v30h80v-30h-40V0M50 200v-40h100v40'/%3E%3Ccircle cx='60' cy='50' r='3'/%3E%3Ccircle cx='140' cy='50' r='3'/%3E%3Ccircle cx='40' cy='150' r='3'/%3E%3Ccircle cx='160' cy='150' r='3'/%3E%3Ccircle cx='60' cy='80' r='2'/%3E%3Ccircle cx='140' cy='80' r='2'/%3E%3Ccircle cx='100' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+.hex-grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 2l26 15v30L28 62 2 47V17z' fill='none' stroke='%2310b981' stroke-opacity='.06' stroke-width='.8'/%3E%3Cpath d='M28 52l26 15v30L28 112 2 97V67z' fill='none' stroke='%2310b981' stroke-opacity='.06' stroke-width='.8'/%3E%3C/svg%3E");
+  background-size: 56px 100px;
+}
+
+.dot-grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(16, 185, 129, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.line-grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+  background-size: 55px 55px;
+}
+
+.scanline-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 3px);
+}
+
+/* Glowing orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: orbf 9s ease-in-out infinite alternate;
+}
+
+@keyframes orbf {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(18px, 28px) scale(1.08); }
+}
+
+/* Binary rain overlay for workflow section */
+.binary-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bin-col {
+  position: absolute;
+  top: -100%;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: rgba(16, 185, 129, 0.18);
+  line-height: 1.4;
+  white-space: pre;
+  animation: binFall linear infinite;
+}
+
+@keyframes binFall {
+  to { top: 110%; }
+}
+
+/* Marquee tracker styles */
+.mstrip {
+  background: var(--dark2);
+  border-top: 1px solid rgba(16, 185, 129, 0.09);
+  border-bottom: 1px solid rgba(16, 185, 129, 0.09);
+  padding: 0.85rem 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.mstrip::before, .mstrip::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 2;
+}
+
+.mstrip::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--dark2), transparent);
+}
+
+.mstrip::after {
+  right: 0;
+  background: linear-gradient(-90deg, var(--dark2), transparent);
+}
+
+.mtrack {
+  display: flex;
+  width: max-content;
+  animation: mq 32s linear infinite;
+}
+
+@keyframes mq {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.mi {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 2rem;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.7s;
+  font-weight: 500;
+  color: rgba(16, 185, 129, 0.4);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mi::before {
+  content: '◆';
+  font-size: 0.42rem;
+  color: var(--em);
+  opacity: 0.6;
+}
+
+/* Custom scrollbar track */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.5);
+}
+
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html {
+  scroll-behavior: auto !important;
+}
+
+.sandbox-experience canvas,
+.sandbox-experience .binary-overlay,
+.sandbox-experience .orb,
+.sandbox-experience svg {
+  display: none !important;
+}
+
+.sandbox-experience [style*="transform"] {
+  transform: none !important;
+}
+
+.sandbox-experience [style*="opacity"] {
+  opacity: 1 !important;
+}
+
