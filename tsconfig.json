@@ -1,0 +1,63 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "module": "ESNext",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "allowJs": true,
+    "resolveJsonModule": true,
+    "jsx": "react-jsx",
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    },
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  },
+  "include": [
+    "src/App.tsx",
+    "src/main.tsx",
+    "src/vite-env.d.ts",
+    "src/components/AppHeader.tsx",
+    "src/components/AssistantPanel.tsx",
+    "src/components/Login.tsx",
+    "src/components/MemberWorkspace.tsx",
+    "src/components/OfficerWorkspace.tsx",
+    "src/components/ui.tsx",
+    "src/domain/**/*.ts",
+    "src/lib/api.ts",
+    "src/lib/firebase.ts",
+    "src/lib/format.ts",
+    "src/server/app.ts",
+    "src/server/app.test.ts",
+    "src/server/demoSeed.ts",
+    "src/server/demoSeed.test.ts",
+    "src/server/firebaseAdmin.ts",
+    "src/server/firestoreWorkflowStore.ts",
+    "src/server/gemini.ts",
+    "src/server/memoryStore.ts",
+    "src/server/workflowRoutes.ts",
+    "src/server/workflowRoutes.test.ts",
+    "scripts/dev-server.ts",
+    "scripts/local-server.ts",
+    "scripts/provision-role.ts",
+    "scripts/seed-demo.ts",
+    "server.ts",
+    "vite.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "public"
+  ]
+}
