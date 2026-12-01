@@ -1,0 +1,99 @@
+{
+  "description": "Descriptive Firestore schema for the workflow implemented by src/server/firestoreWorkflowStore.js. Firestore does not enforce these field declarations.",
+  "entities": {
+    "LoanApplication": {
+      "description": "One SACCO loan application stored in loan_applications/{applicationId}.",
+      "properties": {
+        "id": { "type": "string" },
+        "memberUid": { "type": "string" },
+        "saccoId": { "type": "string" },
+        "productId": { "type": "string" },
+        "requestedAmount": { "type": "number" },
+        "memberSavings": { "type": "number" },
+        "monthlyIncome": { "type": "number" },
+        "existingDeductions": { "type": "number" },
+        "guarantorContribution": { "type": "number" },
+        "termMonths": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "SUBMITTED",
+            "UNDER_REVIEW",
+            "ADDITIONAL_INFORMATION_REQUIRED",
+            "RECOMMENDED",
+            "APPROVED",
+            "REJECTED"
+          ]
+        },
+        "memberMessage": { "type": "string" },
+        "latestAssessment": { "type": ["object", "null"], "description": "Latest deterministic assessment, including assessment ID, timestamp, and officer UID." },
+        "officerNote": { "type": ["string", "null"] },
+        "recommendedByUid": { "type": ["string", "null"], "description": "User who made the current recommendation; checked transactionally when recording a committee decision." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "UnderwritingAssessment": {
+      "description": "A deterministic assessment stored at loan_applications/{applicationId}/assessments/{assessmentId} and embedded as latestAssessment on the application.",
+      "properties": {
+        "id": { "type": "string" },
+        "officerUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "monthlyInstallment": { "type": ["number", "null"] },
+        "maximumLoanFromSavings": { "type": ["number", "null"] },
+        "remainingMonthlyIncome": { "type": ["number", "null"] },
+        "debtServiceRatio": { "type": ["number", "null"] },
+        "retainedIncomeRatio": { "type": ["number", "null"] },
+        "requiredGuarantorCoverage": { "type": ["number", "null"] },
+        "guarantorShortfall": { "type": ["number", "null"] },
+        "checks": { "type": "object" },
+        "missingInformation": { "type": "array", "items": { "type": "string" } },
+        "failedChecks": { "type": "array", "items": { "type": "string" } },
+        "riskIndicators": { "type": "array", "items": { "type": "string" } },
+        "recommendation": { "type": "string" },
+        "explanation": { "type": "string" }
+      }
+    },
+    "StatusHistory": {
+      "description": "An application audit entry stored at loan_applications/{applicationId}/status_history/{historyId}.",
+      "properties": {
+        "id": { "type": "string" },
+        "applicationId": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "action": { "type": "string" },
+        "fromStatus": { "type": ["string", "null"] },
+        "toStatus": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "MemberProfile": {
+      "description": "Onboarding details stored in member_profiles/{uid}; membership is self-confirmed and the phone number is not verified.",
+      "properties": {
+        "uid": { "type": "string" },
+        "saccoId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phoneNumber": { "type": "string", "description": "Normalized international phone number; not verified." },
+        "membershipConfirmed": { "type": "boolean", "description": "Member self-confirmation, not independently verified." },
+        "phoneNumberVerified": { "type": "boolean", "const": false },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/loan_applications/{applicationId}": {
+      "schema": "LoanApplication"
+    },
+    "/loan_applications/{applicationId}/assessments/{assessmentId}": {
+      "schema": "UnderwritingAssessment"
+    },
+    "/loan_applications/{applicationId}/status_history/{historyId}": {
+      "schema": "StatusHistory"
+    },
+    "/member_profiles/{uid}": {
+      "schema": "MemberProfile"
+    }
+  },
+  "authentication": "Firebase Authentication custom claims provide role and saccoId. Member profiles are read and written through the authenticated MEMBER-only API. Firestore direct browser reads and writes are denied by firestore.rules."
+}
