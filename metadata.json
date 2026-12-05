@@ -1,0 +1,6 @@
+{
+  "name": "Zaneko SACCO Loan Workflow",
+  "description": "A prototype SACCO loan workflow with Firebase authentication, deterministic policy checks, and optional Gemini explanations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
