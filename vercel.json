@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "express",
+  "buildCommand": "npm run build",
+  "functions": {
+    "server.js": {
+      "includeFiles": "{dist/**,src/server/**/*.js,src/domain/**/*.js,firebase-applet-config.json}"
+    }
+  }
+}
