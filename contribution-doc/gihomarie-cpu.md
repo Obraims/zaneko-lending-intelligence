@@ -1,4 +1,4 @@
-# Contribution Log — Gihozu Marie (@gihomarie-cpu)
+# Contribution Log — Gihozo Marie (@gihomarie-cpu)
 
 **Name:** Gihozo Marie 
 **Role:** Deployment and Documentation 
